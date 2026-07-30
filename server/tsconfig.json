@@ -15,5 +15,5 @@
     "../i18n/**/*",
     "../shares/**/*",
     "../env.d.ts"
-  ]
+, "src/game/entity/player/.gitkeep"  ]
 }
