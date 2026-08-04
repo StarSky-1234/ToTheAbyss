@@ -41,7 +41,7 @@ export default class LevelTool {
     )!;
     const endPos = new GameVector3(
       startPos.x + sizeVec[0],
-      startPos.y + sizeVec[1],
+      62,
       startPos.z + sizeVec[2]
     );
 
