@@ -9,7 +9,7 @@ function tupleToGameVector3(tuple: number[]) {
   return new GameVector3(tuple[0], tuple[1], tuple[2]);
 }
 
-export default class LevelManager {
+export default class LevelTool {
   /**
    * 根据关卡ID获取关卡配置
    * @param level 关卡数字ID
@@ -30,7 +30,7 @@ export default class LevelManager {
    * @returns 关卡区域 | null（不存在则返回null）
    */
   static getLevelArea(level: number): [GameVector3, GameVector3] | null {
-    const levelData = LevelManager.getLevelData(level);
+    const levelData = LevelTool.getLevelData(level);
     if (!levelData) {
       return null;
     }
@@ -55,7 +55,7 @@ export default class LevelManager {
    * @returns 是否在关卡区域内
    */
   static isPositionInLevel(level: number, pos: GameVector3): boolean {
-    const levelArea = LevelManager.getLevelArea(level);
+    const levelArea = LevelTool.getLevelArea(level);
     if (!levelArea) {
       return false;
     }
@@ -78,7 +78,7 @@ export default class LevelManager {
    */
   static nextLevel(entity: GamePlayerEntity): boolean {
     entity.player.currentLevel++;
-    const nextLevelData = LevelManager.getLevelData(entity.player.currentLevel);
+    const nextLevelData = LevelTool.getLevelData(entity.player.currentLevel);
     if (!nextLevelData) {
       return false;
     }
