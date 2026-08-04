@@ -9,3 +9,4 @@ node_modules/
 *.swp
 shares/types/GameAssets.d.ts
 UiIndex/
+level-data.json
