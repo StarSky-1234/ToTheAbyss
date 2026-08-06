@@ -18,7 +18,6 @@ export default class LevelTool {
   static getLevelData(level: number): LevelType.LevelItem | null {
     const levelKey = level.toString();
     if (!levelDict.hasOwnProperty(levelKey)) {
-      console.error(`关卡ID ${level} 不存在`);
       return null;
     }
     return levelDict[levelKey];
@@ -70,21 +69,43 @@ export default class LevelTool {
       pos.z <= endPos.z
     );
   }
-
+  /**
+   * 校验关卡是否存在
+   * @param level 关卡数字ID
+   * @returns 是否存在
+   */
+  static hasLevel(level: number): boolean {
+    return LevelTool.getLevelData(level) !== null;
+  }
+  /**
+   * 设置玩家实体的当前关卡和当前维度
+   * @param entity 玩家实体
+   * @param level 关卡数字ID
+   * @returns 是否成功设置玩家实体的当前关卡和当前维度
+   */
+  static setPlayer(entity: GamePlayerEntity, level: number) {
+    if (!LevelTool.hasLevel(level)) {
+      return false;
+    }
+    entity.player.currentLevel = level;
+    entity.player.currentDimension = 'light';
+    entity.player.spawnPoint = tupleToGameVector3(
+      LevelTool.getLevelData(level)!.spawnPosition
+    );
+    entity.player.forceRespawn();
+    return true;
+  }
   /**
    * 使玩家进入下一关
    * @param entity 玩家实体
    * @returns 是否成功进入下一关
    */
   static nextLevel(entity: GamePlayerEntity): boolean {
-    entity.player.currentLevel++;
-    const nextLevelData = LevelTool.getLevelData(entity.player.currentLevel);
-    if (!nextLevelData) {
+    if (!LevelTool.hasLevel(entity.player.currentLevel + 1)) {
       return false;
     }
-
-    entity.player.spawnPoint = tupleToGameVector3(nextLevelData.spawnPosition);
-    entity.player.forceRespawn();
+    entity.player.currentLevel++;
+    LevelTool.setPlayer(entity, entity.player.currentLevel);
     return true;
   }
 }
