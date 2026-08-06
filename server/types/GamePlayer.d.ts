@@ -5,4 +5,6 @@
 declare interface GamePlayer extends GamePlayer {
   /** 当前关卡数字ID */
   currentLevel: number;
+  /** 当前维度 */
+  currentDimension: Dimension;
 }
